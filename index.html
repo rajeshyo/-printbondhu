@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>প্রিন্টবন্ধু - অনলাইন প্রিন্টিং</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Optional: Google Fonts for a modern look -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <!-- Hamburger Menu Icon -->
+            <button class="icon-btn" id="hamburger-menu">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+
+            <!-- New SVG Logo -->
+            <svg class="shop-logo" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M14 2H6C4.89543 2 4 2.89543 4 4V20C4 21.1046 4.89543 22 6 22H18C19.1046 22 20 21.1046 20 20V8L14 2Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M14 2V8H20" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h1 id="shop-name" data-lang-key="shopName">প্রিন্টবন্ধু</h1>
+
+            <!-- Language Switcher -->
+            <button class="lang-switcher" id="lang-switcher">EN</button>
+        </div>
+    </header>
+
+    <!-- Left Side Menu (Sidebar) -->
+    <nav id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h2 data-lang-key="menu">মেনু</h2>
+        </div>
+        <ul class="sidebar-nav">
+            <li><a href="#" class="nav-link" data-section="home-section" data-lang-key="home">হোম</a></li>
+            <li><a href="#" class="nav-link" data-section="profile" data-lang-key="profile">প্রোফাইল</a></li>
+            <li><a href="#" class="nav-link" data-section="history" data-lang-key="orderHistory">অর্ডার ইতিহাস</a></li>
+            <li><a href="#" class="nav-link" data-section="settings" data-lang-key="settings">সেটিংস</a></li>
+        </ul>
+    </nav>
+    <div id="overlay" class="overlay"></div>
+
+    <main class="container">
+        <!-- Home Page Section -->
+        <section id="home-section" class="card">
+            <!-- New Service Slider -->
+            <div class="service-slider">
+                <div class="slides">
+                    <div class="slide active">
+                        <div class="service-icon">📄</div>
+                        <h4 data-lang-key="serviceBwPrint">সাদা-কালো প্রিন্ট</h4>
+                        <p data-lang-key="serviceBwPrintDesc">মাত্র ₹১ প্রতি পৃষ্ঠা থেকে শুরু</p>
+                    </div>
+                    <div class="slide">
+                        <div class="service-icon">🎨</div>
+                        <h4 data-lang-key="serviceColorPrint">রঙিন প্রিন্ট</h4>
+                        <p data-lang-key="serviceColorPrintDesc">আকর্ষণীয় প্রিন্ট ₹৩ প্রতি পৃষ্ঠা</p>
+                    </div>
+                    <div class="slide">
+                        <div class="service-icon">📚</div>
+                        <h4 data-lang-key="serviceBinding">স্পাইরাল বাইন্ডিং</h4>
+                        <p data-lang-key="serviceBindingDesc">প্রফেশনাল বাইন্ডিং ₹৫০ থেকে</p>
+                    </div>
+                    <div class="slide">
+                        <div class="service-icon">🖼️</div>
+                        <h4 data-lang-key="servicePassport">পাসপোর্ট ফটো</h4>
+                        <p data-lang-key="servicePassportDesc">১০টি ছবি মাত্র ₹৫০</p>
+                    </div>
+                </div>
+                <div class="slider-dots"></div>
+            </div>
+            <!-- New Call to Action Box -->
+            <div class="cta-box">
+                <p data-lang-key="ctaText">শুরু করতে প্রস্তুত? এখনই আপনার ফাইল আপলোড করুন!</p>
+                <button id="start-printing-btn" class="btn primary-btn" data-lang-key="startPrinting">প্রিন্ট শুরু করুন</button>
+            </div>
+        </section>
+
+        <!-- Upload Document Section -->
+        <section id="upload-section" class="card hidden">
+            <h2 data-lang-key="uploadTitle">আপনার ডকুমেন্ট আপলোড করুন</h2>
+            <div class="file-upload-area">
+                <input type="file" id="file-input" accept=".pdf,.doc,.docx,.jpg,.png,image/*" style="display: none;">
+                <button id="select-file-btn" class="btn secondary-btn" data-lang-key="selectFile">ফাইল নির্বাচন করুন</button>
+                <button id="capture-image-btn" class="btn secondary-btn" data-lang-key="captureImage">ছবি তুলুন</button>
+                <div id="file-details" class="file-details hidden">
+                    <p><span data-lang-key="fileNameLabel">ফাইলের নাম</span>: <span id="uploaded-file-name"></span></p>
+                    <p><span data-lang-key="fileSizeLabel">ফাইলের আকার</span>: <span id="uploaded-file-size"></span></p>
+                    <p class="note" data-lang-key="uploadNote">অর্ডার করার সময় আপনার ফাইলটি সুরক্ষিতভাবে আপলোড করা হবে।</p>
+                </div>
+            </div>
+            <button id="next-to-customer-info-btn" class="btn primary-btn" disabled data-lang-key="next">পরবর্তী</button>
+        </section>
+
+        <!-- Customer Information Form Section -->
+        <section id="customer-info-section" class="card hidden">
+            <h2 data-lang-key="customerInfoTitle">আপনার বিবরণ</h2>
+            <form id="customer-form">
+                <div class="form-group">
+                    <label for="customer-name" data-lang-key="nameLabel">নাম:</label>
+                    <input type="text" id="customer-name" required data-lang-key="namePlaceholder" placeholder="আপনার পুরো নাম লিখুন">
+                </div>
+                <div class="form-group">
+                    <label for="mobile-number" data-lang-key="mobileLabel">মোবাইল নম্বর:</label>
+                    <input type="tel" id="mobile-number" pattern="[0-9]{10}" required data-lang-key="mobilePlaceholder" placeholder="যেমন, ৯৮৭৬৫৪৩২১০">
+                </div>
+                <div class="form-group">
+                    <label for="address" data-lang-key="addressLabel">গ্রাম / ঠিকানা:</label>
+                    <textarea id="address" rows="3" required data-lang-key="addressPlaceholder" placeholder="আপনার গ্রাম/রাস্তার ঠিকানা"></textarea>
+                </div>
+                <button type="submit" class="btn primary-btn" data-lang-key="next">পরবর্তী</button>
+            </form>
+        </section>
+
+        <!-- Printing Options Section -->
+        <section id="printing-options-section" class="card hidden">
+            <h2 data-lang-key="printingOptionsTitle">প্রিন্টিং অপশন</h2>
+            <form id="printing-options-form">
+                <div class="form-group">
+                    <label data-lang-key="paperTypeLabel">কাগজের ধরন:</label>
+                    <div class="radio-group">
+                        <input type="radio" id="paper-a4" name="paper-type" value="A4" checked>
+                        <label for="paper-a4">A4</label>
+                        <input type="radio" id="paper-legal" name="paper-type" value="Legal">
+                        <label for="paper-legal" data-lang-key="paperLegal">লিগাল</label>
+                        <input type="radio" id="paper-a3" name="paper-type" value="A3">
+                        <label for="paper-a3">A3</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label data-lang-key="printTypeLabel">প্রিন্টের ধরন:</label>
+                    <div class="radio-group">
+                        <input type="radio" id="print-bw" name="print-type" value="Black & White" checked>
+                        <label for="print-bw" data-lang-key="printBw">সাদা-কালো</label>
+                        <input type="radio" id="print-color" name="print-type" value="Color">
+                        <label for="print-color" data-lang-key="printColor">রঙিন</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label data-lang-key="printSideLabel">প্রিন্টিং সাইড:</label>
+                    <div class="radio-group">
+                        <input type="radio" id="side-single" name="print-side" value="Single Side" checked>
+                        <label for="side-single" data-lang-key="sideSingle">এক পিঠ</label>
+                        <input type="radio" id="side-double" name="print-side" value="Double Side">
+                        <label for="side-double" data-lang-key="sideDouble">দুই পিঠ</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="num-pages" data-lang-key="pagesLabel">পৃষ্ঠার সংখ্যা:</label>
+                    <input type="number" id="num-pages" min="1" value="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="num-copies" data-lang-key="copiesLabel">কপির সংখ্যা:</label>
+                    <input type="number" id="num-copies" min="1" value="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label data-lang-key="additionalServicesLabel">অতিরিক্ত পরিষেবা:</label>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="spiral-binding">
+                        <label for="spiral-binding" data-lang-key="spiralBinding">স্পাইরাল বাইন্ডিং</label>
+                        <input type="checkbox" id="passport-photo">
+                        <label for="passport-photo" data-lang-key="passportPhoto">পাসপোর্ট ফটো প্রিন্টিং</label>
+                    </div>
+                </div>
+
+                <div class="form-group hidden" id="passport-quantity-group">
+                    <label for="passport-quantity" data-lang-key="passportQuantityLabel">পরিমাণ (১০টি ছবির সেট):</label>
+                    <input type="number" id="passport-quantity" min="1" value="1">
+                </div>
+
+                <div class="price-breakdown">
+                    <h3 data-lang-key="costBreakdown">খরচের বিবরণ</h3>
+                    <p><span data-lang-key="printingCost">প্রিন্টিং খরচ</span>: ₹<span id="cost-printing">0</span></p>
+                    <p><span data-lang-key="bindingCost">স্পাইরাল বাইন্ডিং খরচ</span>: ₹<span id="cost-spiral">0</span></p>
+                    <p><span data-lang-key="passportCost">পাসপোর্ট ফটো খরচ</span>: ₹<span id="cost-passport">0</span></p>
+                    <p class="grand-total"><span data-lang-key="grandTotal">সর্বমোট</span>: ₹<span id="grand-total">0</span></p>
+                </div>
+
+                <button type="submit" class="btn primary-btn" data-lang-key="reviewOrder">অর্ডার পর্যালোচনা করুন</button>
+            </form>
+        </section>
+
+        <!-- Order Summary Section -->
+        <section id="order-summary-section" class="card hidden">
+            <h2 data-lang-key="orderSummaryTitle">অর্ডারের সারাংশ</h2>
+            <div class="summary-details">
+                <p><strong data-lang-key="summaryName">গ্রাহকের নাম:</strong> <span id="summary-customer-name"></span></p>
+                <p><strong data-lang-key="summaryMobile">মোবাইল নম্বর:</strong> <span id="summary-mobile-number"></span></p>
+                <p><strong data-lang-key="summaryAddress">ঠিকানা:</strong> <span id="summary-address"></span></p>
+                <p><strong data-lang-key="summaryFileName">ফাইলের নাম:</strong> <span id="summary-file-name"></span></p>
+                <p><strong data-lang-key="summaryPaperType">কাগজের ধরন:</strong> <span id="summary-paper-type"></span></p>
+                <p><strong data-lang-key="summaryPrintType">প্রিন্টের ধরন:</strong> <span id="summary-print-type"></span></p>
+                <p><strong data-lang-key="summaryPages">পৃষ্ঠার সংখ্যা:</strong> <span id="summary-num-pages"></span></p>
+                <p><strong data-lang-key="summaryCopies">কপির সংখ্যা:</strong> <span id="summary-num-copies"></span></p>
+                <p><strong data-lang-key="summaryBinding">স্পাইরাল বাইন্ডিং:</strong> <span id="summary-spiral-binding"></span></p>
+                <p><strong data-lang-key="summaryPassport">পাসপোর্ট ছবির পরিমাণ:</strong> <span id="summary-passport-quantity"></span></p>
+                <p class="grand-total"><strong data-lang-key="summaryTotal">মোট পরিমাণ:</strong> ₹<span id="summary-total-amount"></span></p>
+            </div>
+            <div class="summary-actions">
+                <button id="edit-order-btn" class="btn secondary-btn" data-lang-key="editOrder">অর্ডার পরিবর্তন করুন</button>
+                <button id="place-order-btn" class="btn primary-btn">
+                    <span class="btn-text" data-lang-key="placeOrder">অর্ডার করুন</span>
+                    <div class="spinner hidden"></div>
+                </button>
+            </div>
+        </section>
+
+        <!-- Customer Success Screen Section -->
+        <section id="success-section" class="card hidden">
+            <div class="success-message">
+                <span class="icon-check">✅</span>
+                <h2 data-lang-key="successTitle">অর্ডার সফলভাবে স্থাপন করা হয়েছে!</h2>
+                <p><span data-lang-key="orderIdLabel">অর্ডার আইডি</span>: <span id="success-order-id"></span></p>
+                <p><span data-lang-key="totalAmountLabel">মোট পরিমাণ</span>: ₹<span id="success-total-amount"></span></p>
+            </div>
+            <div class="success-actions">
+                <button id="open-whatsapp-btn" class="btn primary-btn" data-lang-key="openWhatsApp">WhatsApp খুলুন</button>
+                <button id="place-another-order-btn" class="btn secondary-btn" data-lang-key="placeAnotherOrder">আরেকটি অর্ডার করুন</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bottom Navigation Menu -->
+    <nav class="bottom-nav">
+        <a href="#" class="bottom-nav-item active" data-section="home-section">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            <span data-lang-key="home">হোম</span>
+        </a>
+        <a href="#" class="bottom-nav-item" data-section="profile">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span data-lang-key="profile">প্রোফাইল</span>
+        </a>
+        <a href="#" class="bottom-nav-item" data-section="history">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+            <span data-lang-key="orderHistory">ইতিহাস</span>
+        </a>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+</html>
